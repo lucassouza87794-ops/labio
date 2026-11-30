@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LABio - Liga Acadêmica de Biologia Celso Lisboa </title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Container para as folhas flutuantes de fundo -->
+    <div class="leaves-container" id="leavesContainer" aria-hidden="true"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-leaf logo-icon"></i>
+                <div class="logo-text">
+                    <span class="brand-title">LABio</span>
+                    <span class="brand-sub">Liga Acadêmica de Biologia Celso Lisboa</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#quem-somos" class="nav-link">Quem Somos</a></li>
+                    <li><a href="#onde-atuamos" class="nav-link">Onde Atuamos</a></li>
+                    <li><a href="#integrantes" class="nav-link">Integrantes</a></li>
+                    <li><a href="#videos" class="nav-link">Vídeos</a></li>
+                    <li><a href="#consideracoes" class="nav-link">Considerações</a></li>
+                    <li><a href="#faca-parte" class="nav-link">Faça Parte</a></li>
+                    <li><a href="#ajude" class="nav-link btn-support"><i class="fa-solid fa-heart"></i> Ajude a LABio</a></li>
+                    <li><a href="#contato" class="nav-link"><i class="fa-brands fa-instagram"></i> Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-microscope"></i> Ciência • Vida • Futuro
+            </div>
+            <h1 class="hero-title">Liga Acadêmica de Biologia Celso Lisboa</h1>
+            <p class="hero-subtitle">Conhecer • Preservar • Transformar</p>
+            <div class="hero-buttons">
+                <a href="#quem-somos" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Conheça a LABio</a>
+                <a href="#ajude" class="btn btn-secondary"><i class="fa-solid fa-hand-holding-heart"></i> Apoie Nosso Projeto</a>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0 C150,90 350,-40 500,50 C650,140 900,10 1200,40 L1200,120 L0,120 Z" fill="#F5F2EB"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Quem Somos -->
+    <section id="quem-somos" class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Nossa História</span>
+            <h2 class="section-title">Quem Somos</h2>
+            <div class="title-divider"><i class="fa-solid fa-dna"></i></div>
+        </div>
+
+        <div class="about-container-stacked">
+            <!-- Imagem posicionada acima do texto -->
+            <div class="about-image-wrapper">
+                <div class="about-image-card">
+                    <img src="img/Integrantes-grupo.jpg" alt="Equipe reunida" class="about-img">
+                    <div class="image-caption">Equipe reunida</div>
+                </div>
+            </div>
+
+            <!-- Texto posicionado abaixo da imagem -->
+            <div class="about-text">
+                <p class="lead-p">
+                    A <strong>LABio (Liga Acadêmica de Biologia Celso Lisboa)</strong> é um espaço criado por e para estudantes apaixonados pelas ciências biológicas e pela conservação da biodiversidade.
+                </p>
+                <p>
+                    Fundada com o intuito de integrar a comunidade acadêmica e promover o conhecimento científico de forma acessível e dinâmica, a nossa liga desenvolve projetos práticos, pesquisas, minicursos, saídas de campo e ações de conscientização ambiental.
+                </p>
+                <p>
+                    Com o apoio e o compromisso da Faculdade Celso Lisboa com a educação e a formação acadêmica, buscamos inspirar a preservação da vida em todas as suas formas, conectando o conhecimento científico à prática e promovendo um impacto positivo na sociedade.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Onde Atuamos -->
+    <section id="onde-atuamos" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Campos de Estudo</span>
+                <h2 class="section-title">Onde Atuamos</h2>
+                <div class="title-divider"><i class="fa-solid fa-seedling"></i></div>
+            </div>
+
+            <div class="areas-grid">
+                <div class="area-card">
+                    <div class="area-icon"><i class="fa-solid fa-plant-wilt"></i></div>
+                    <h3>Botânica</h3>
+                    <p>Estudo da flora, taxonomia vegetal, anatomia, ecologia de plantas e preservação de espécies nativas.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon"><i class="fa-solid fa-frog"></i></div>
+                    <h3>Zoologia</h3>
+                    <p>Pesquisa sobre diversidade animal, herpetologia, ornitologia, comportamento e biologia da conservação.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon"><i class="fa-solid fa-dna"></i></div>
+                    <h3>Genética</h3>
+                    <p>Análise de marcadores genéticos, evolução molecular e biodiversidade em nível celular e genômico.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h3>Ecologia</h3>
+                    <p>Monitoramento ambiental, dinâmicas de ecossistemas, conservação de habitats e sustentabilidade.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon"><i class="fa-solid fa-bacteria"></i></div>
+                    <h3>Microbiologia</h3>
+                    <p>Investigação de microrganismos, microbiologia ambiental e suas aplicações biotecnológicas.</p>
+                </div>
+                <div class="area-card">
+                    <div class="area-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>Educação Ambiental</h3>
+                    <p>Divulgação científica, oficinas em escolas e conscientização da comunidade sobre sustentabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrantes e suas Funções -->
+    <section id="integrantes" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nossa Equipe</span>
+                <h2 class="section-title">Integrantes e Suas Funções</h2>
+                <div class="title-divider"><i class="fa-solid fa-users"></i></div>
+            </div>
+
+            <!-- Diretoria Discente -->
+            <h3 class="subsection-title"><i class="fa-solid fa-user-graduate"></i> Diretoria Discente (6º Período)</h3>
+            <div class="team-grid">
+                
+                 <div class="team-card">
+    <div class="team-avatar">
+        <img src="img/julia.jpg" alt="julia" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-icon-fallback" style="display: none;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+    </div>
+    <div class="team-info">
+        <h3>Julia</h3>
+        <span class="role-badge">Presidente</span>
+        <p class="period-text"><i class="fa-solid fa-graduation-cap"></i> 6º Período</p>
+    </div>
+</div>
+
+               <div class="team-card">
+    <div class="team-avatar">
+        <img src="img/anaclara.jpg" alt="anaclara" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-icon-fallback" style="display: none;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+    </div>
+    <div class="team-info">
+        <h3>Ana Clara</h3>
+        <span class="role-badge">Vice-Presidente</span>
+        <p class="period-text"><i class="fa-solid fa-graduation-cap"></i> 6º Período</p>
+    </div>
+</div>
+
+                 <div class="team-card">
+    <div class="team-avatar">
+        <img src="img/felipe.jpg" alt="felipe" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-icon-fallback" style="display: none;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+    </div>
+    <div class="team-info">
+        <h3>Felipe</h3>
+        <span class="role-badge">Secretariado</span>
+        <p class="period-text"><i class="fa-solid fa-graduation-cap"></i> 6º Período</p>
+    </div>
+</div>
+
+                <div class="team-card">
+    <div class="team-avatar">
+        <img src="img/caio.jpg" alt="caio" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-icon-fallback" style="display: none;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+    </div>
+    <div class="team-info">
+        <h3>Kayo</h3>
+        <span class="role-badge">Diretoria de Ensino, Pesquisa e Extensão</span>
+        <p class="period-text"><i class="fa-solid fa-graduation-cap"></i> 6º Período</p>
+    </div>
+</div>
+
+                <div class="team-card">
+    <div class="team-avatar">
+        <img src="img/carla.jpg" alt="carla" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-icon-fallback" style="display: none;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+    </div>
+    <div class="team-info">
+        <h3>Carla</h3>
+        <span class="role-badge">Diretoria de Projetos e Eventos</span>
+        <p class="period-text"><i class="fa-solid fa-graduation-cap"></i> 6º Período</p>
+    </div>
+</div>
+
+ <div class="team-card">
+    <div class="team-avatar">
+        <img src="img/mathues.jpg" alt="mathues" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="team-icon-fallback" style="display: none;">
+            <i class="fa-solid fa-user-astronaut"></i>
+        </div>
+    </div>
+    <div class="team-info">
+        <h3>Matheus</h3>
+        <span class="role-badge">Tesoureiro</span>
+        <p class="period-text"><i class="fa-solid fa-graduation-cap"></i> 6º Período</p>
+    </div>
+</div>
+
+                <!-- Docente Orientador integrado na mesma grelha com destaque verde -->
+                <div class="team-card advisor-team-card">
+                    <div class="team-avatar">
+                        <img src="img/profrubens.jpg" alt="Prof. Dr. Rubens Castilho" class="team-member-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="team-icon-fallback" style="display: none;">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Prof. Dr. Rubens Castilho</h3>
+                        <span class="role-badge advisor-badge">Docente Orientador</span>
+                        <p class="advisor-desc">Supervisão e orientação acadêmica das atividades da LABio.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Vídeos -->
+    <section id="videos" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Acervo Multimídia</span>
+                <h2 class="section-title">Vídeos</h2>
+                <div class="title-divider"><i class="fa-solid fa-video"></i></div>
+            </div>
+
+            <!-- Tabs de Vídeos (ATUALIZADO) -->
+   <div class="video-tabs">
+    <button class="tab-btn active" data-tab="quem-somos-tab"><i class="fa-solid fa-users"></i> Quem Somos</button>
+    <button class="tab-btn" data-tab="entrevistas-tab"><i class="fa-solid fa-microphone"></i> Entrevistas</button>
+    <button class="tab-btn" data-tab="eventos-tab"><i class="fa-solid fa-calendar-day"></i> Eventos</button>
+    <button class="tab-btn" data-tab="todos"><i class="fa-solid fa-border-all"></i> Todos</button>
+</div>
+
+            <!-- Grid de Vídeos do Instagram Embed -->
+            <div class="videos-grid">
+                
+                <!-- Vídeo 1: Quem Somos -->
+                <div class="video-card" data-category="quem-somos-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/apresentacao.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">Quem somos</span>
+                        <h4>Apresentação da LABio</h4>
+                        <p>Vídeo institucional da nossa liga acadêmica.</p>
+                        <a href="https://www.instagram.com/labio_celso/reel/Ddd2PdexySg/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Vídeo 2: Entrevistas -->
+                 <div class="video-card" data-category="entrevistas-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/entrevista1.mp4" type="video/mp4">
+                            O seu navegador não suporta a reprodução de vídeos.
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">entrevistas</span>
+                        <h4>Entrevista com a Liga de Biologia Marinha da UERJ</h4>
+                        <p>Entrevistas exclusivas abordando atuação no campo e na pesquisa científica.</p>
+                        <a href="https://www.instagram.com/p/Dd-Cvj4J6Dl/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+				
+                <!-- Vídeo 3: Entrevistas -->
+                  <div class="video-card" data-category="entrevistas-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/entrevista2.mp4" type="video/mp4">
+                            O seu navegador não suporta a reprodução de vídeos.
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">entrevistas</span>
+                        <h4>Entrevista com FioAntar</h4>
+                        <p>Entrevistas exclusivas abordando atuação no campo e na pesquisa científica.</p>
+                        <a href="https://www.instagram.com/p/Dd-DUZ9JGzB/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+
+<!-- Vídeo 4: Entrevistas -->
+                  <div class="video-card" data-category="entrevistas-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/entrevista3.mp4" type="video/mp4">
+                            O seu navegador não suporta a reprodução de vídeos.
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">entrevistas</span>
+                        <h4>Entrevista com AquaRio</h4>
+                        <p>Entrevistas exclusivas abordando atuação no campo e na pesquisa científica.</p>
+                        <a href="https://www.instagram.com/p/Dd-HrjUpZ0a/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+				<!-- Vídeo 5: Entrevistas -->
+                  <div class="video-card" data-category="entrevistas-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/entrevista4.mp4" type="video/mp4">
+                            O seu navegador não suporta a reprodução de vídeos.
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">entrevistas</span>
+                        <h4>Entrevista com Sigel (FioCruz)</h4>
+                        <p>Entrevistas exclusivas abordando atuação no campo e na pesquisa científica.</p>
+                        <a href="https://www.instagram.com/p/DeAAEy_pt0_/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+				
+				<!-- Vídeo 6: Entrevistas -->
+                  <div class="video-card" data-category="entrevistas-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/entrevista5.mp4" type="video/mp4">
+                            O seu navegador não suporta a reprodução de vídeos.
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">entrevistas</span>
+                        <h4>Entrevista com RioMar UERJ</h4>
+                        <p>Entrevistas exclusivas abordando atuação no campo e na pesquisa científica.</p>
+                        <a href="https://www.instagram.com/p/DeAAbhSp555/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+				
+                <!-- Vídeo 4: Evento -->
+                   <div class="video-card" data-category="eventos-tab">
+                    <div class="local-video-wrapper">
+                        <video controls width="100%" class="custom-video">
+                            <source src="videos/evento.mp4" type="video/mp4">
+                            O seu navegador não suporta a reprodução de vídeos.
+                        </video>
+                    </div>
+                    <div class="video-meta">
+                        <span class="badge-cat">Evento</span>
+                        <h4>Atividades de Campo</h4>
+                        <p>Confira os destaques das nossas últimas saídas de campo.</p>
+                        <a href="https://www.instagram.com/p/Ddyh_EERaGt/" target="_blank" class="btn-insta-link">
+                            <i class="fa-brands fa-instagram"></i> Ver perfil no Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chamada para o Perfil do Instagram -->
+            <div class="insta-cta-box">
+                <i class="fa-brands fa-instagram cta-icon"></i>
+                <div class="cta-text">
+                    <h3>Siga a LABio Celso Lisboa no Instagram</h3>
+                    <p>Acompanhe nossos Reels, publicações diárias e histórias diretamente em <strong>@labio_celso</strong></p>
+                </div>
+                <a href="https://www.instagram.com/labio_celso/" target="_blank" class="btn btn-primary"><i class="fa-brands fa-instagram"></i> @labio_celso</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Considerações Especiais -->
+    <section id="consideracoes" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Agradecimentos</span>
+                <h2 class="section-title">Considerações Especiais</h2>
+                <div class="title-divider"><i class="fa-solid fa-heart"></i></div>
+            </div>
+
+            <div class="acknowledgments-wrapper">
+                <div class="ack-card">
+                    <div class="ack-icon"><i class="fa-solid fa-chalkboard"></i></div>
+                    <h3>Faculdade Celso Lisboa</h3>
+                    <p>Nossa eterna gratidão à Faculdade Celso Lisboa pelo incentivo à educação, à ciência e à formação acadêmica. Seu compromisso com o conhecimento e o desenvolvimento de futuros profissionais inspira a construção desta Liga Acadêmica e fortalece nosso propósito de promover o aprendizado, a pesquisa e a paixão pela Biologia.</p>
+                </div>
+
+                <div class="ack-card">
+                    <div class="ack-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3>Instituição & Departamento</h3>
+                    <p>Agradecemos ao Departamento de Ciências Biológicas e à coordenação do curso pelo apoio institucional contínuo e disponibilização de infraestrutura e laboratórios.</p>
+                </div>
+
+                <div class="ack-card">
+                    <div class="ack-icon"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                    <h3>Comunidade & Colaboradores</h3>
+                    <p>A todos os professores convidados, alunos voluntários, colaboradores e doadores que dedicam seu tempo e recursos para manter as atividades da liga vivas e transformadoras.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faça Parte da LABio -->
+    <section id="faca-parte" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Processo Seletivo / Voluntariado</span>
+                <h2 class="section-title">Faça Parte da LABio</h2>
+                <div class="title-divider"><i class="fa-solid fa-hand-fist"></i></div>
+            </div>
+
+            <div class="join-container">
+                <div class="join-info">
+                    <h3>Quer evoluir sua trajetória acadêmica conosco?</h3>
+                    <p>Ao se juntar à LABio Celso Lisboa, você participa ativamente de pesquisas, organização de simpósios, práticas de laboratório, saídas de campo e atividades de extensão comunitária.</p>
+                    <ul class="benefit-list">
+                        <li><i class="fa-solid fa-check"></i> Certificado de horas complementares</li>
+                        <li><i class="fa-solid fa-check"></i> Experiência em liderança e gestão de projetos</li>
+                        <li><i class="fa-solid fa-check"></i> Redes de contato com docentes e pesquisadores</li>
+                        <li><i class="fa-solid fa-check"></i> Prática em divulgação científica</li>
+                    </ul>
+                </div>
+
+                <form class="join-form" id="joinForm">
+                    <h3>Formulário de Interesse</h3>
+                    <div class="form-group">
+                        <label for="nome"><i class="fa-solid fa-user"></i> Nome Completo</label>
+                        <input type="text" id="nome" required placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fa-solid fa-envelope"></i> E-mail</label>
+                        <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="periodo"><i class="fa-solid fa-graduation-cap"></i> Período do Curso</label>
+                        <input type="text" id="periodo" required placeholder="Ex: 3º Período">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem"><i class="fa-solid fa-comment"></i> Por que deseja ingressar na LABio?</label>
+                        <textarea id="mensagem" rows="4" required placeholder="Conte brevemente sobre seus interesses na biologia..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Enviar Candidatura</button>
+                    <div id="formFeedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ajude a Mantê-la -->
+    <section id="ajude" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Apoio Financeiro</span>
+                <h2 class="section-title">Ajude a Manter a LABio</h2>
+                <div class="title-divider"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            </div>
+
+            <div class="donate-card">
+                <div class="donate-header">
+                    <i class="fa-solid fa-piggy-bank donate-icon"></i>
+                    <h3>Sua contribuição fortalece a ciência acadêmica</h3>
+                    <p>A LABio é uma organização sem fins lucrativos mantida pela dedicação dos estudantes. Todo valor arrecadado é revertido para transporte em aulas de campo e para manter o site ativo.</p>
+                </div>
+
+                <div class="pix-box">
+                    <h4><i class="fa-solid fa-qrcode"></i> Contribua via PIX</h4>
+                    <p>Escaneie a chave ou copie o código abaixo:</p>
+
+                    <div class="pix-qr-placeholder">
+                        <i class="fa-solid fa-qrcode qr-icon"></i>
+                        <span>[ QR Code PIX ]</span>
+                    </div>
+
+                    <div class="pix-key-wrapper">
+                        <input type="text" value="labioo.ucl@gmail.com" id="pixKey" readonly>
+                        <button class="btn btn-secondary" id="copyPixBtn"><i class="fa-solid fa-copy"></i> Copiar Chave PIX</button>
+                    </div>
+                    <span id="copySuccessMsg" class="copy-success-msg"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram e Outros Meios de Contato -->
+    <section id="contato" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Canais Oficiais</span>
+                <h2 class="section-title">Instagram e Contato</h2>
+                <div class="title-divider"><i class="fa-solid fa-comments"></i></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card main-insta">
+                    <i class="fa-brands fa-instagram contact-icon"></i>
+                    <h3>Instagram Oficial</h3>
+                    <p>Siga nosso perfil oficial para novidades, avisos de reuniões e conteúdos científicos diários.</p>
+                    <a href="https://www.instagram.com/labio_celso/" target="_blank" class="btn btn-primary"><i class="fa-brands fa-instagram"></i> @labio_celso</a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-envelope contact-icon"></i>
+                    <h3>E-mail</h3>
+                    <p>Para parcerias, convites e dúvidas acadêmicas:</p>
+                    <a href="mailto:labioo.ucl@gmail.com" class="contact-link">labioo.ucl@gmail.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-location-dot contact-icon"></i>
+                    <h3>Localização</h3>
+                    <p>R. Vinte e Quatro de Maio, 797 - Engenho Novo, Rio de Janeiro - RJ, 20950-092 - Sala da Liga Acadêmica</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>LABio Celso Lisboa</h3>
+                <p>Liga Acadêmica de Biologia Celso Lisboa • Conhecer, Preservar e Transformar.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Início</a>
+                <a href="#quem-somos">Quem Somos</a>
+                <a href="#integrantes">Integrantes</a>
+                <a href="#videos">Vídeos</a>
+                <a href="#ajude">Apoie</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LABio Celso. Todos os direitos reservados. Trabalho de Faculdade.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
