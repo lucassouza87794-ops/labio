@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem-vindo à LABio | Liga Acadêmica de Biologia Celso Lisboa</title>
+    
+    <!-- Google Fonts: Playfair Display, Montserrat & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           LABio - Identidade Visual Botânica & Acadêmica (Verde Lousa, Creme, Madeira)
+           ========================================================================== */
+        :root {
+            --bg-dark: #13281E;         /* Verde Floresta Escuro */
+            --bg-chalkboard: #1E3E2B;   /* Verde Lousa de Giz */
+            --accent-green: #2E5A3C;    /* Verde Botânico Médio */
+            --light-sprout: #5B8C5A;    /* Verde Broto Vivido */
+            --parchment: #F5F2EB;       /* Tom Pergaminho / Creme */
+            --parchment-light: #FAF8F5; /* Creme Claro */
+            --wood-warm: #8C6239;       /* Madeira Quente */
+            --text-dark: #2A332B;       /* Texto Escuro Suave */
+            --text-light: #E8EFE9;      /* Texto Claro */
+            --chalk-white: #FFFFFF;     /* Branco Giz */
+            
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-handwritten: 'Caveat', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-chalkboard) 100%);
+            color: var(--chalk-white);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Padrão sutil de pontos na lousa */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(91, 140, 90, 0.16) 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Container de Partículas de Folhas Flutuantes no Fundo */
+        .leaves-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .bg-leaf {
+            position: absolute;
+            bottom: -45px;
+            color: var(--light-sprout);
+            opacity: 0;
+            animation: floatUp 10s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.42;
+            }
+            85% {
+                opacity: 0.42;
+            }
+            100% {
+                transform: translateY(-108vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Cartão Principal Translúcido (Glassmorphism Verde Escuro + Borda Madeira) */
+        .welcome-card {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 840px;
+            background: rgba(19, 40, 30, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(91, 140, 90, 0.38);
+            border-top: 4px solid var(--wood-warm);
+            border-radius: 22px;
+            padding: 32px 32px 42px 32px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeInScale 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Badge Superior */
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(91, 140, 90, 0.24);
+            border: 1px solid var(--light-sprout);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--parchment);
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .welcome-badge i {
+            color: #B4E1B1;
+        }
+
+        /* Título Principal */
+        .welcome-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.95rem, 6vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.18;
+            color: var(--chalk-white);
+            margin-bottom: 8px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Subtítulo Manuscrito */
+        .welcome-subtitle {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1.6rem, 5vw, 2.15rem);
+            font-weight: 700;
+            color: #B4E1B1;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Texto de Boas-vindas */
+        .welcome-text {
+            font-size: clamp(0.92rem, 2.5vw, 1.02rem);
+            color: var(--text-light);
+            max-width: 620px;
+            margin: 0 auto 30px auto;
+            line-height: 1.65;
+            font-weight: 400;
+        }
+
+        .welcome-text strong {
+            color: var(--chalk-white);
+            font-weight: 600;
+        }
+
+        /* Botão Principal Interativo */
+        .btn-join-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .btn-join {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--light-sprout) 0%, #3E6B3E 100%);
+            color: var(--chalk-white);
+            font-family: var(--font-body);
+            font-size: clamp(0.98rem, 3vw, 1.08rem);
+            font-weight: 700;
+            padding: 17px 28px;
+            border-radius: 50px;
+            border: 2px solid #B4E1B1;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(91, 140, 90, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-join:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(91, 140, 90, 0.65);
+            background: linear-gradient(135deg, #689E67 0%, var(--accent-green) 100%);
+        }
+
+        .btn-join:active {
+            transform: scale(0.96);
+        }
+
+        /* Partículas de Folhas da Explosão Comemorativa */
+        .burst-leaf {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Link Discreto para Voltar */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 26px;
+            padding: 6px 10px;
+            font-size: 0.88rem;
+            color: #B4E1B1;
+            text-decoration: none;
+            opacity: 0.88;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+            transform: translateX(-2px);
+        }
+
+        /* Responsividade Celular */
+        @media (max-width: 768px) {
+            body {
+                padding: 14px 12px 24px 12px;
+                justify-content: flex-start;
+            }
+
+            .welcome-card {
+                margin: auto 0;
+                padding: 20px 14px 28px 14px;
+                border-radius: 18px;
+            }
+
+            .welcome-badge {
+                font-size: 0.78rem;
+                padding: 5px 14px;
+                margin-bottom: 12px;
+            }
+
+            .welcome-text {
+                margin-bottom: 24px;
+            }
+
+            .btn-join {
+                padding: 15px 18px;
+            }
+
+            .back-link {
+                margin-top: 20px;
+                font-size: 0.84rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Ajuste de espaçamento em telas estreitas */
+            .welcome-card {
+                padding: 18px 12px 26px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container de Folhas Flutuando no Fundo -->
+    <div class="leaves-container" id="bgLeaves"></div>
+
+    <!-- Cartão Principal Centralizado -->
+    <main class="welcome-card">
+        
+        <!-- Badge de Boas-Vindas -->
+        <span class="welcome-badge">
+            <i class="fa-solid fa-seedling"></i>
+            Processo Seletivo &amp; Boas-Vindas
+        </span>
+
+        <!-- Título e Subtítulo -->
+        <h1 class="welcome-title">Bem-vindo à LABio!</h1>
+        <p class="welcome-subtitle">Conhecer • Preservar • Transformar</p>
+
+        <!-- Texto de Acolhimento -->
+        <p class="welcome-text">
+            Estamos muito felizes com o seu interesse em fazer parte da <strong>Liga Acadêmica de Biologia Celso Lisboa</strong>. 
+            Prepare-se para viver a ciência na prática, participar de projetos de pesquisa, extensão e construir conhecimento junto com a nossa equipe!
+        </p>
+
+        <!-- Botão Principal com Explosão Comemorativa de 36 Folhas -->
+        <div class="btn-join-wrapper">
+            <button type="button" class="btn-join" id="joinBtn">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Clique para se juntar a LABio</span>
+            </button>
+        </div>
+
+        <!-- Link Discreto de Retorno -->
+        <div>
+            <a href="../" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar para o site principal da LABio
+            </a>
+        </div>
+    </main>
+
+    <script>
+        /* ==========================================================================
+           Link Oficial do Formulário da LABio Celso Lisboa
+           ========================================================================== */
+        const LINK_FORMULARIO_LABIO = "https://docs.google.com/forms/d/e/1FAIpQLSctPfpz9TmNpTRc5B_lN8J9gjpPApbpB5zEIU7iXlXeIHaDAg/viewform?pli=1&fbzx=536609265748716542";
+
+        /* ==========================================================================
+           1. Gerador Contínuo de Partículas de Folhas Flutuando no Fundo
+           ========================================================================== */
+        const bgLeaves = document.getElementById('bgLeaves');
+        const bgIcons = ['fa-leaf', 'fa-seedling'];
+        const bgColors = ['#5B8C5A', '#8FBC8F', '#B4E1B1', '#8C6239'];
+
+        function spawnBgLeaf() {
+            if (!bgLeaves) return;
+            const leaf = document.createElement('i');
+            const icon = bgIcons[Math.floor(Math.random() * bgIcons.length)];
+            leaf.className = `fa-solid ${icon} bg-leaf`;
+            
+            const leftPos = Math.random() * 94;
+            const size = Math.floor(Math.random() * 12) + 14;
+            const duration = (Math.random() * 4 + 8).toFixed(1);
+
+            leaf.style.left = `${leftPos}%`;
+            leaf.style.fontSize = `${size}px`;
+            leaf.style.color = bgColors[Math.floor(Math.random() * bgColors.length)];
+            leaf.style.animationDuration = `${duration}s`;
+
+            bgLeaves.appendChild(leaf);
+
+            setTimeout(() => {
+                leaf.remove();
+            }, Number(duration) * 1000);
+        }
+
+        // Inicia partículas suaves imediatamente e mantém o ciclo
+        for (let i = 0; i < 6; i++) {
+            setTimeout(spawnBgLeaf, i * 350);
+        }
+        setInterval(spawnBgLeaf, 1300);
+
+        /* ==========================================================================
+           2. Explosão Comemorativa de 36 Folhas ao Clicar no Botão
+           ========================================================================== */
+        const joinBtn = document.getElementById('joinBtn');
+        let isRedirecting = false;
+
+        function celebrarComFolhas(originX, originY) {
+            const icons = ['fa-leaf', 'fa-seedling', 'fa-clover'];
+            const colors = [
+                '#5B8C5A', // Verde Broto
+                '#8FBC8F', // Verde Sálvia
+                '#B4E1B1', // Verde Broto Claro
+                '#F5F2EB', // Creme Pergaminho
+                '#8C6239'  // Madeira Quente
+            ];
+            const totalFolhas = 36;
+            const isMobile = window.innerWidth <= 768;
+
+            for (let i = 0; i < totalFolhas; i++) {
+                const leaf = document.createElement('i');
+                const icon = icons[Math.floor(Math.random() * icons.length)];
+                leaf.className = `fa-solid ${icon} burst-leaf`;
+                leaf.style.color = colors[Math.floor(Math.random() * colors.length)];
+                leaf.style.fontSize = `${Math.floor(Math.random() * 12) + (isMobile ? 13 : 15)}px`;
+                leaf.style.left = `${originX}px`;
+                leaf.style.top = `${originY}px`;
+
+                document.body.appendChild(leaf);
+
+                // Distribuição radial em 360 graus ajustada para caber bem na tela do celular
+                const baseAngle = (Math.PI * 2 * i) / totalFolhas;
+                const angle = baseAngle + (Math.random() - 0.5) * 0.45;
+                const minVel = isMobile ? 65 : 95;
+                const maxVel = isMobile ? 135 : 195;
+                const velocity = minVel + Math.random() * (maxVel - minVel);
+
+                const destX = Math.cos(angle) * velocity;
+                const destY = Math.sin(angle) * velocity - 45;
+                const gravityFall = 75 + Math.random() * 55;
+                const rotation = (Math.random() - 0.5) * 760;
+
+                const anim = leaf.animate([
+                    {
+                        transform: 'translate(-50%, -50%) scale(0.35) rotate(0deg)',
+                        opacity: 1
+                    },
+                    {
+                        transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(1.2) rotate(${rotation * 0.7}deg)`,
+                        opacity: 1,
+                        offset: 0.62
+                    },
+                    {
+                        transform: `translate(calc(-50% + ${destX * 1.15}px), calc(-50% + ${destY + gravityFall}px)) scale(0.75) rotate(${rotation}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: 1150 + Math.random() * 350,
+                    easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+                });
+
+                anim.onfinish = () => leaf.remove();
+            }
+        }
+
+        joinBtn.addEventListener('click', () => {
+            if (isRedirecting) return;
+            isRedirecting = true;
+
+            const rect = joinBtn.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Dispara a explosão comemorativa de 36 folhas
+            celebrarComFolhas(centerX, centerY);
+
+            // Altera temporariamente o texto do botão
+            joinBtn.innerHTML = '<i class="fa-solid fa-seedling fa-bounce"></i><span>Abrindo formulário...</span>';
+
+            // Redireciona para o link do formulário após a explosão de folhas
+            setTimeout(() => {
+                window.location.href = LINK_FORMULARIO_LABIO;
+            }, 1150);
+        });
+    </script>
+</body>
+</html>
